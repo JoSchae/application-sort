@@ -93,7 +93,9 @@ def run_batch(
             ),
         )
 
-        deadline = datetime.now(timezone.utc) + timedelta(minutes=config.runtime.stop_after_minutes)
+        deadline = datetime.now(timezone.utc) + timedelta(
+            minutes=config.runtime.stop_after_minutes
+        )
         processed = 0
         for job in candidates:
             if processed >= config.runtime.max_jobs_per_run:
@@ -166,7 +168,9 @@ def _ingest_jobs(
             job_id, is_new = repository.insert_or_update_job(posting, fingerprint)
             if is_new:
                 stats.ingested_new += 1
-                logger.debug("Inserted new job job_id=%s source=%s", job_id, source.name)
+                logger.debug(
+                    "Inserted new job job_id=%s source=%s", job_id, source.name
+                )
             else:
                 stats.ingested_existing += 1
 
@@ -234,7 +238,9 @@ def _process_job(
         return
 
     if dry_run:
-        logger.info("Dry run enabled: skipping artifact generation for job_id=%s", job.job_id)
+        logger.info(
+            "Dry run enabled: skipping artifact generation for job_id=%s", job.job_id
+        )
         return
 
     generated = generator.generate(job=job, cv=cv_document, evaluation=evaluation)

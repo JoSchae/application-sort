@@ -6,7 +6,6 @@ from urllib.parse import parse_qsl, urlparse, urlencode, urlunparse
 
 from jobmatcher.models import JobPosting
 
-
 _TRACKING_QUERY_KEYS = {
     "utm_source",
     "utm_medium",

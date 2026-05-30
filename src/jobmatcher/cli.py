@@ -47,7 +47,9 @@ def _build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command")
 
     run_parser = subparsers.add_parser("run", help="Run one processing batch")
-    run_parser.add_argument("--job-id", type=int, default=None, help="Process only this job ID")
+    run_parser.add_argument(
+        "--job-id", type=int, default=None, help="Process only this job ID"
+    )
     run_parser.add_argument(
         "--max-jobs",
         type=int,
@@ -64,10 +66,14 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Skip source ingestion and process existing queued jobs only",
     )
-    run_parser.add_argument("--verbose", action="store_true", help="Enable verbose logging")
+    run_parser.add_argument(
+        "--verbose", action="store_true", help="Enable verbose logging"
+    )
 
     status_parser = subparsers.add_parser("status", help="Show DB and run status")
-    status_parser.add_argument("--verbose", action="store_true", help="Enable verbose logging")
+    status_parser.add_argument(
+        "--verbose", action="store_true", help="Enable verbose logging"
+    )
 
     list_parser = subparsers.add_parser(
         "list-high-matches",
@@ -75,7 +81,9 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     list_parser.add_argument("--min-score", type=int, default=8)
     list_parser.add_argument("--limit", type=int, default=50)
-    list_parser.add_argument("--verbose", action="store_true", help="Enable verbose logging")
+    list_parser.add_argument(
+        "--verbose", action="store_true", help="Enable verbose logging"
+    )
 
     reprocess_parser = subparsers.add_parser(
         "reprocess",
@@ -92,7 +100,9 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="If --run-now, re-ingest sources before rerunning",
     )
-    reprocess_parser.add_argument("--verbose", action="store_true", help="Enable verbose logging")
+    reprocess_parser.add_argument(
+        "--verbose", action="store_true", help="Enable verbose logging"
+    )
 
     return parser
 

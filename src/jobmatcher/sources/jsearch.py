@@ -27,7 +27,9 @@ class JSearchSource(JobSource):
 
     def fetch_jobs(self, query: str, location: str, max_pages: int) -> list[JobPosting]:
         if not self.rapidapi_key:
-            logger.warning("JSearch source enabled but rapidapi_key is missing; skipping")
+            logger.warning(
+                "JSearch source enabled but rapidapi_key is missing; skipping"
+            )
             return []
 
         jobs: list[JobPosting] = []
@@ -63,9 +65,7 @@ class JSearchSource(JobSource):
 
             for item in data_items:
                 job_url = str(
-                    item.get("job_apply_link")
-                    or item.get("job_google_link")
-                    or ""
+                    item.get("job_apply_link") or item.get("job_google_link") or ""
                 ).strip()
                 if not job_url:
                     continue

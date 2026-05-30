@@ -5,7 +5,12 @@ import logging
 
 from jobmatcher.ai.json_tools import JsonParseError, parse_json_object
 from jobmatcher.ai.ollama_client import OllamaClient
-from jobmatcher.models import CVDocument, CandidateJob, EvaluationResult, GeneratedContent
+from jobmatcher.models import (
+    CVDocument,
+    CandidateJob,
+    EvaluationResult,
+    GeneratedContent,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +26,9 @@ class ArtifactGenerator:
         self.client = client
         self.settings = settings
 
-    def generate(self, job: CandidateJob, cv: CVDocument, evaluation: EvaluationResult) -> GeneratedContent:
+    def generate(
+        self, job: CandidateJob, cv: CVDocument, evaluation: EvaluationResult
+    ) -> GeneratedContent:
         system_prompt = (
             "You are an expert resume and cover-letter writer. "
             "Rewrite content to fit the target job while staying truthful to the source CV. "

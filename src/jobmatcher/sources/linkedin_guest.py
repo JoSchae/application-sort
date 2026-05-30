@@ -28,7 +28,9 @@ class LinkedInGuestSource(JobSource):
 
     name = "linkedin_guest"
 
-    def __init__(self, request_delay_seconds: float = 1.5, timeout_seconds: int = 30) -> None:
+    def __init__(
+        self, request_delay_seconds: float = 1.5, timeout_seconds: int = 30
+    ) -> None:
         self.request_delay_seconds = request_delay_seconds
         self.timeout_seconds = timeout_seconds
 
@@ -56,7 +58,9 @@ class LinkedInGuestSource(JobSource):
                 job_url = f"https://www.linkedin.com{path}"
                 posting_html = self._fetch_job_posting(job_id)
                 title = _extract_first(posting_html, _TITLE_PATTERN) or "Unknown title"
-                company = _extract_first(posting_html, _COMPANY_PATTERN) or "Unknown company"
+                company = (
+                    _extract_first(posting_html, _COMPANY_PATTERN) or "Unknown company"
+                )
                 description = _strip_html(posting_html)
 
                 jobs.append(

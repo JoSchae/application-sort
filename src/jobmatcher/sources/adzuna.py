@@ -29,7 +29,9 @@ class AdzunaSource(JobSource):
 
     def fetch_jobs(self, query: str, location: str, max_pages: int) -> list[JobPosting]:
         if not self.app_id or not self.app_key:
-            logger.warning("Adzuna source enabled but app_id/app_key are missing; skipping")
+            logger.warning(
+                "Adzuna source enabled but app_id/app_key are missing; skipping"
+            )
             return []
 
         all_jobs: list[JobPosting] = []
@@ -58,7 +60,9 @@ class AdzunaSource(JobSource):
                 break
 
             for item in results:
-                job_url = str(item.get("redirect_url") or item.get("adref") or "").strip()
+                job_url = str(
+                    item.get("redirect_url") or item.get("adref") or ""
+                ).strip()
                 if not job_url:
                     continue
                 if self.linkedin_only and "linkedin.com" not in job_url.lower():
@@ -68,8 +72,13 @@ class AdzunaSource(JobSource):
                     source=self.name,
                     source_job_id=str(item.get("id") or job_url),
                     title=str(item.get("title") or "Unknown title"),
-                    company=str((item.get("company") or {}).get("display_name") or "Unknown company"),
-                    location=str((item.get("location") or {}).get("display_name") or location),
+                    company=str(
+                        (item.get("company") or {}).get("display_name")
+                        or "Unknown company"
+                    ),
+                    location=str(
+                        (item.get("location") or {}).get("display_name") or location
+                    ),
                     description=str(item.get("description") or ""),
                     url=job_url,
                     posting_date=item.get("created"),

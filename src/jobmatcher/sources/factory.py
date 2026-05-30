@@ -44,6 +44,8 @@ def build_sources(config: AppConfig) -> list[JobSource]:
             ordered_sources.append(source)
 
     if not ordered_sources:
-        logger.warning("No job sources enabled. Configure at least one source in config.yaml")
+        logger.warning(
+            "No job sources enabled. Configure at least one source in config.yaml"
+        )
 
     return ordered_sources

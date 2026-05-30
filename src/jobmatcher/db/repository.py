@@ -7,7 +7,13 @@ import sqlite3
 from typing import Any
 
 from jobmatcher.db.schema import SCHEMA_SQL
-from jobmatcher.models import CVDocument, CandidateJob, EvaluationResult, JobPosting, RunStats
+from jobmatcher.models import (
+    CVDocument,
+    CandidateJob,
+    EvaluationResult,
+    JobPosting,
+    RunStats,
+)
 from jobmatcher.utils.hash import canonicalize_url
 
 
@@ -52,7 +58,13 @@ class Repository:
             SET finished_at = ?, status = ?, stats_json = ?, error_message = ?
             WHERE id = ?
             """,
-            (now, status, json.dumps(stats.as_dict(), sort_keys=True), error_message, run_id),
+            (
+                now,
+                status,
+                json.dumps(stats.as_dict(), sort_keys=True),
+                error_message,
+                run_id,
+            ),
         )
         self._connection.commit()
 
@@ -98,7 +110,9 @@ class Repository:
         self._connection.commit()
         return int(cursor.lastrowid)
 
-    def insert_or_update_job(self, job: JobPosting, fingerprint: str) -> tuple[int, bool]:
+    def insert_or_update_job(
+        self, job: JobPosting, fingerprint: str
+    ) -> tuple[int, bool]:
         canonical_url = canonicalize_url(job.url)
         existing = self._connection.execute(
             """
@@ -248,7 +262,9 @@ class Repository:
         )
         self._connection.commit()
 
-    def artifact_exists(self, job_id: int, cv_version_id: int, generation_version: str) -> bool:
+    def artifact_exists(
+        self, job_id: int, cv_version_id: int, generation_version: str
+    ) -> bool:
         row = self._connection.execute(
             """
             SELECT 1
@@ -295,7 +311,9 @@ class Repository:
         )
         self._connection.commit()
 
-    def list_high_matches(self, min_score: int, limit: int = 50) -> list[dict[str, Any]]:
+    def list_high_matches(
+        self, min_score: int, limit: int = 50
+    ) -> list[dict[str, Any]]:
         rows = self._connection.execute(
             """
             SELECT

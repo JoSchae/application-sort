@@ -3,7 +3,9 @@ from pathlib import Path
 from jobmatcher.config import load_config
 
 
-def test_config_paths_resolve_from_project_root_when_under_config_dir(tmp_path: Path) -> None:
+def test_config_paths_resolve_from_project_root_when_under_config_dir(
+    tmp_path: Path,
+) -> None:
     project_root = tmp_path
     config_dir = project_root / "config"
     config_dir.mkdir(parents=True)

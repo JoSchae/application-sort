@@ -8,7 +8,6 @@ from typing import Any
 
 import yaml
 
-
 _ENV_PATTERN = re.compile(r"\$\{([A-Z0-9_]+)\}")
 
 
@@ -59,7 +58,9 @@ class LinkedInGuestSourceConfig:
 class SourcesConfig:
     adzuna: AdzunaSourceConfig = field(default_factory=AdzunaSourceConfig)
     jsearch: JSearchSourceConfig = field(default_factory=JSearchSourceConfig)
-    linkedin_guest: LinkedInGuestSourceConfig = field(default_factory=LinkedInGuestSourceConfig)
+    linkedin_guest: LinkedInGuestSourceConfig = field(
+        default_factory=LinkedInGuestSourceConfig
+    )
 
 
 @dataclass(slots=True)
@@ -181,7 +182,10 @@ def _resolve_path(base_dir: Path, path_value: str) -> str:
 def _validate_config(config: AppConfig) -> None:
     if not config.search.query.strip():
         raise ConfigError("search.query cannot be empty")
-    if config.search.min_score_for_generation < 1 or config.search.min_score_for_generation > 10:
+    if (
+        config.search.min_score_for_generation < 1
+        or config.search.min_score_for_generation > 10
+    ):
         raise ConfigError("search.min_score_for_generation must be in range 1..10")
     if config.runtime.max_jobs_per_run <= 0:
         raise ConfigError("runtime.max_jobs_per_run must be > 0")

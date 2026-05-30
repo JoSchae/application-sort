@@ -6,7 +6,6 @@ import re
 from jobmatcher.models import CVDocument
 from jobmatcher.utils.hash import sha256_text
 
-
 _SECTION_PATTERN = re.compile(r"^##\s+(?P<title>.+?)\s*$", re.MULTILINE)
 
 
@@ -35,7 +34,9 @@ def _parse_sections(markdown: str) -> dict[str, str]:
     for index, match in enumerate(matches):
         section_title = match.group("title").strip().lower()
         body_start = match.end()
-        body_end = matches[index + 1].start() if index + 1 < len(matches) else len(markdown)
+        body_end = (
+            matches[index + 1].start() if index + 1 < len(matches) else len(markdown)
+        )
         section_body = markdown[body_start:body_end].strip()
         sections[section_title] = section_body
 
